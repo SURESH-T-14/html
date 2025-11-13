@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday!</title>
+  <style>
+    :root{--bg:#111827;--card:#0b1220;--accent:#ff6b6b}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, sans-serif;background:linear-gradient(180deg,#081226 0%, #0a2133 100%);color:#fff;}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:32px}
+    .card{background:rgba(255,255,255,0.03);border-radius:16px;padding:28px 36px;max-width:760px;width:100%;box-shadow:0 8px 30px rgba(2,6,23,0.6);text-align:center;position:relative;overflow:hidden}
+    h1{font-size:48px;margin:0 0 6px;letter-spacing:1px}
+    p.lead{margin:0 0 18px;color:rgba(255,255,255,0.8)}
+
+    /* Balloons */
+    .balloon{width:80px;height:110px;border-radius:50% 50% 45% 45%;position:absolute;bottom:-140px;opacity:0.95;display:flex;align-items:center;justify-content:center}
+    .balloon::after{content:"";width:2px;height:50px;background:transparent;position:absolute;bottom:-46px}
+    .b1{left:12%;background:linear-gradient(180deg,#ff9a9e,#ff6b6b);animation:rise 7s ease-in infinite 0s}
+    .b2{left:32%;background:linear-gradient(180deg,#a18cd1,#fbc2eb);animation:rise 9s ease-in infinite 1s}
+    .b3{left:56%;background:linear-gradient(180deg,#fddb92,#d1fdff);animation:rise 8s ease-in infinite .4s}
+    .b4{left:78%;background:linear-gradient(180deg,#84fab0,#8fd3f4);animation:rise 10s ease-in infinite .8s}
+    @keyframes rise{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-70vh) rotate(6deg)}100%{transform:translateY(-140vh) rotate(-6deg)}}
+
+    /* Confetti */
+    .confetti{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+    .confetti span{position:absolute;width:10px;height:14px;opacity:0.95;transform:translateY(-20vh);animation:confettiDrop linear infinite}
+    @keyframes confettiDrop{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translateY(120vh) rotate(540deg)}}
+
+    /* Button */
+    .btn{display:inline-block;padding:10px 18px;border-radius:999px;background:linear-gradient(90deg,#ff8a00,#e52e71);color:white;text-decoration:none;border:none;font-weight:600;cursor:pointer}
+
+    .cake{font-size:48px;display:block;margin:18px 0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main">
+      <div class="confetti" id="confetti"></div>
+
+      <div class="balloon b1">🎈</div>
+      <div class="balloon b2">🎈</div>
+      <div class="balloon b3">🎈</div>
+      <div class="balloon b4">🎈</div>
+
+      <h1>Happy Birthday!</h1>
+      <div class="cake">🎂</div>
+      <p class="lead">Happy Birthday, Dhiyana!
+Wishing you a year filled with calm, confidence, and beautiful moments.
+Thank you for being a wonderful friend — someone who brings clarity, comfort, and a peaceful vibe wherever you go.
+May this new year of your life bring everything you truly deserve.</p>
+
+      <button class="btn" onclick="makeAWish()">Make a wish ✨</button>
+      <button class="btn" style="margin-left:12px;background:linear-gradient(90deg,#34d399,#10b981)" onclick="showSurprise()">Surprise</button>
+
+      <p id="wish" style="margin-top:18px;color:#e6f7ff"></p>
+
+    </div>
+  </div>
+
+  <script>
+    // create confetti pieces
+    const confettiRoot = document.getElementById('confetti')
+    const colors = ['#ff6b6b','#ffd166','#6ee7b7','#7dd3fc','#c4b5fd']
+    for(let i=0;i<40;i++){
+      const s = document.createElement('span')
+      s.style.left = Math.random()*100 + '%'
+      s.style.background = colors[i % colors.length]
+      s.style.width = (6 + Math.random()*10) + 'px'
+      s.style.height = (8 + Math.random()*12) + 'px'
+      s.style.top = (-20 - Math.random()*40) + 'vh'
+      s.style.animationDuration = (3 + Math.random()*5) + 's'
+      s.style.animationDelay = (Math.random()*3) + 's'
+      confettiRoot.appendChild(s)
+    }
+
+    function makeAWish(){
+      const name = prompt('Who is this wish for? (optional)')
+      const wish = name ? `A big happy birthday to ${name}! Make a great wish.` : `Make a great wish — happy birthday!`
+      document.getElementById('wish').textContent = wish
+    }
+
+    function showSurprise(){
+      // small surprise: change background briefly and show message
+      const card = document.querySelector('.card')
+      const old = card.style.boxShadow
+      card.style.boxShadow = '0 20px 80px rgba(229,46,113,0.25)'
+      const oldTitle = document.querySelector('h1').textContent
+      document.querySelector('h1').textContent = '🎉 Surprise! 🎉'
+      setTimeout(()=>{document.querySelector('h1').textContent = oldTitle; card.style.boxShadow = old},3000)
+    }
+  </script>
+</body>
+</html>
